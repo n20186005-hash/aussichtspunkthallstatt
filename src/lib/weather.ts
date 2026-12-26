@@ -16,8 +16,7 @@ export type WeatherData = {
   daily: DailyPoint[];
 };
 
-export const WEATHER_URL =
-  'https://api.open-meteo.com/v1/forecast?latitude=47.5645953&longitude=13.645211&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,uv_index&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&timezone=Europe%2FVienna&forecast_days=7&wind_speed_unit=kmh';
+export const forecastUrl = "https://geosphere.at/de/karten/wetterprognose";
 
 export type ConditionKey =
   | 'clear'
@@ -77,3 +76,21 @@ export function normalizeWeather(raw: any): WeatherData | null {
     daily,
   };
 }
+
+export const forecastCopy = {
+  "de": {
+    "intro": "Wählen Sie Oberösterreich oder suchen Sie Hallstatt in der Ortsauswahl.",
+    "link": "Offizielle Wetterprognose für Hallstatt",
+    "privacy": "Diese Website ruft Wetterdaten nicht automatisch ab. Wenn Sie dem externen Link folgen, gilt die Datenschutzerklärung der Zielwebsite."
+  },
+  "en": {
+    "intro": "Choose Upper Austria or search for Hallstatt in the location selector.",
+    "link": "Official weather forecast for Hallstatt",
+    "privacy": "This site does not automatically request weather data. The destination’s privacy policy applies when you follow the external link."
+  },
+  "zh": {
+    "intro": "请在奥地利地球科学机构的预报中选择上奥地利州，或直接搜索哈尔施塔特。",
+    "link": "哈尔施塔特官方天气预报",
+    "privacy": "本站不会自动请求天气数据。打开外部链接后，适用目标网站的隐私政策。"
+  }
+};
