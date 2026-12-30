@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       });
     }
-    const guideRoutes = ['/guide', ...[...guidePages, ...nearbyAttractions].map((page) => `/guide/${page.slug}`)];
+    const guideRoutes = ['/guide', '/guide/salzkammergut-route-map', ...[...guidePages, ...nearbyAttractions].map((page) => `/guide/${page.slug}`)];
     for (const route of guideRoutes) {
       const languages: Record<string, string> = {};
       for (const l of locales) {
@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       languages['x-default'] = `${baseUrl}/en${route}`;
       sitemap.push({
         url: `${baseUrl}/${locale}${route}`,
-        lastModified: new Date(route === '/guide' || nearbyAttractions.some((place) => route === `/guide/${place.slug}`) ? '2026-11-23' : '2026-11-11'),
+        lastModified: new Date(route === '/guide' || route === '/guide/salzkammergut-route-map' ? '2026-12-30' : nearbyAttractions.some((place) => route === `/guide/${place.slug}`) ? '2026-11-23' : '2026-11-11'),
         changeFrequency: 'monthly',
         priority: route === '/guide' ? 0.7 : 0.6,
         alternates: { languages },

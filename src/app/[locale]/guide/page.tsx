@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { guidePages } from '@/lib/guidePages';
 import { siteConfig } from '@/config';
 import { routing } from '@/i18n/routing';
+import { lakeMap } from '@/lib/lakeMap';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { nearbyCopy } from '@/components/NearbyAttractionGuide';
@@ -58,6 +59,10 @@ export default async function GuideIndex({ params }: Params) {
         <p className="max-w-3xl mb-10 leading-8" style={{ color: 'var(--text-secondary)' }}>
           {t('indexSubtitle')}
         </p>
+        <Link href={`/${locale}/guide/salzkammergut-route-map`} className="block mb-10 rounded-2xl border p-5 hover:shadow-lg" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-secondary)' }}>
+          <h2 className="text-xl font-semibold underline">{lakeMap.title[loc]}</h2>
+          <p className="mt-2 leading-7">{lakeMap.description[loc]}</p>
+        </Link>
         <section id="nearby-attractions" className="scroll-mt-20 mb-14">
           <h2 className="text-2xl font-bold mb-5">{nearbyCopy.title[loc]}</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
